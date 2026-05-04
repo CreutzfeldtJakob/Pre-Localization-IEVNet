@@ -15,18 +15,13 @@ output_dir = os.path.join(home, "SELECT")
 
 # Liste des fichiers attendus
 EXPECTED_FILES = [
-    "_T2_labels_repaired_left.nii.gz",
-    "_T2_labels_repaired_right.nii.gz",
+    "_T2_labels_repaired.nii.gz",
     "_T2_cropped_left.nii.gz",
     "_T2_cropped_right.nii.gz",
 ]
 
 def flip_left_right(input_file: str, outFolder: str, toFlip: bool, threshold_active: bool, filename):
-    """
-    Charge un NIfTI avec MONAI, effectue une symétrie gauche-droite (axe 0),
-    puis en option un seuillage binaire, et sauvegarde le résultat.
-    Compatible MONAI 1.5.
-    """
+    
     # 1) Chargement (tensor + meta)
     loader = LoadImage(image_only=False, ensure_channel_first=True)
     data, meta = loader(input_file)  # data est un MetaTensor (torch)
@@ -52,10 +47,10 @@ def flip_left_right(input_file: str, outFolder: str, toFlip: bool, threshold_act
 
     # 4) Sauvegarde (désactiver resample pour ne pas toucher à la grille/affine)
     saver = SaveImage(
-        output_ext="nii.gz",            # on garde l'extension du 'filename='
+        output_ext="nii.gz",            
         separate_folder=False,
         print_log=True,
-        resample=False            # important pour une simple copie géométrique
+        resample=False           
     )
     filename = os.path.join(outFolder, filename)
     saver(data3, meta_data=meta, filename=filename)
