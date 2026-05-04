@@ -205,9 +205,8 @@ print("1 - UNet")
 print("2 - AttentionUNet")
 print("3 - SegResNet")
 print("4 - DynUNet")
-print("5 - UNETR")
 
-#choice = input("Entrez un numéro (1-5) : ")
+#choice = input("Entrez un numéro (1-4) : ")
 
 ################################################"
 
@@ -295,17 +294,6 @@ if choix == "4" :
         deep_supervision=False,
         res_block=True
     ).to(device)
-
-if choix == "5":
-    
-    from monai.networks.nets import UNETR
-    model = UNETR(
-        in_channels=1, out_channels=1, img_size=(208,160,112),
-        feature_size=16, hidden_size=768, mlp_dim=3072,
-        num_heads=12, proj_type="perceptron", norm_name="instance",
-        res_block=True, spatial_dims=3
-    ).to(device)
-
 
 loss_function = monai.losses.DiceLoss(include_background=True, sigmoid=True, squared_pred=True)#
 
